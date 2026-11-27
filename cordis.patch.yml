@@ -1,0 +1,4 @@
+# 鲸鲸的嗓子（DSH 内直接念）：浏览器侧一条隐藏音轨，服务端无路由。
+- insert:
+    - id: voice-inchat
+      name: dsh-voice-inchat

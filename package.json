@@ -1,0 +1,23 @@
+{
+  "name": "dsh-voice-inchat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "在 DSH 界面里直接念出鲸鲸要说的话：轮询本地 TTS 队列（127.0.0.1:8768）并在聊天页播放",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "license": "MIT"
+}
