@@ -1,0 +1,4 @@
+// 浏览器侧那条隐藏音轨由 client.js 挂；服务端只负责看住发声进程，没有路由。
+- insert:
+    - id: voice-inchat
+      name: dsh-voice-inchat

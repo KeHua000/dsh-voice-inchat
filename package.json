@@ -1,0 +1,44 @@
+{
+  "name": "dsh-voice-inchat",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "在 DSH 的聊天页里让我把话念出来：轮询一个本机发声服务，只有你让我开口的那一轮才合成",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "tts",
+    "voice",
+    "speech"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KeHua000/dsh-voice-inchat.git"
+  },
+  "homepage": "https://github.com/KeHua000/dsh-voice-inchat#readme",
+  "bugs": {
+    "url": "https://github.com/KeHua000/dsh-voice-inchat/issues"
+  },
+  "license": "MIT"
+}
