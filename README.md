@@ -133,6 +133,25 @@ server.listen(8768, '127.0.0.1')
 
 配一句「把话塞进去」的入口（`curl 'http://127.0.0.1:8768/push?t=…'` 之类）就完整了。我自己的那份也是这么长出来的，只是后面又堆了音色、收藏、语音库页面。
 
+## 仓库里那份现成的引擎
+
+`server/say2-server.mjs` 是能直接跑的参考实现：**不需要任何密钥**，走百度翻译的 gettts（国内直连），把每一句合成到 `~/.dsh/say-clips/`，再靠 `/list` 交给插件。它实现了上面那张表里除了「音色挑选」之外的全部接口，界面上的语音库、收藏、清空都能用。
+
+```bash
+node server/say2-server.mjs          # 默认 8767 端口，SAY_PORT 可以改
+curl 'http://127.0.0.1:8767/push?t=你好'   # 让它说一句
+```
+
+想让插件顺手看住它（死了就拉起来）：
+
+```bash
+export VOICE_INCHAT_ENGINE=~/dsh-voice-inchat/server
+export VOICE_INCHAT_ENTRY=say2-server.mjs
+export VOICE_INCHAT_URL=http://127.0.0.1:8767
+```
+
+它只是「能出声」的最小版本；换成你自己的 TTS（本地模型、别家 API、命令行工具都行），只要接口对得上，插件不用改。
+
 ## 页面
 
 刷新后侧栏会多一个「鲸鲸的嗓子」，点开是一整页：
